@@ -1,8 +1,17 @@
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 import LogoCard from "./components/landing/LogoCard";
 import heroImage from "../public/hero-image.svg";
 import Image from "next/image";
 
-export default function Home() {
+export default async function Home() {
+  // Check if user is signed in - redirect to dashboard
+  const { userId } = await auth();
+  
+  if (userId) {
+    redirect("/jobs");
+  }
+
   return (
     <div className="flex min-h-screen">
       {/* Left side - Content */}

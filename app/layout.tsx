@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo_Black, Work_Sans } from "next/font/google";
+import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 
 const archivoBlack = Archivo_Black({ 
@@ -83,14 +84,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Check if waitlist mode is enabled (for production pre-launch)
+  const isWaitlistMode = process.env.NEXT_PUBLIC_WAITLIST_MODE === 'true';
+
   return (
-    // <ClerkProvider>
+    <ClerkProvider
+      waitlistUrl={isWaitlistMode ? "/" : undefined}
+      signInUrl="/sign-in"
+      signUpUrl="/sign-up"
+      afterSignOutUrl="/"
+    >
       <html lang="en" suppressHydrationWarning>
         <body className={`${workSans.variable} ${archivoBlack.variable} font-sans`}>
-          {/* <Providers>{children}</Providers> Delete the extra children */}
           {children}
         </body>
       </html>
-    // </ClerkProvider>
+    </ClerkProvider>
   );
 }
